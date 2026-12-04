@@ -1,0 +1,32 @@
+1. What is ytdlp here in the app, is that mean it's inside ethe app and I can add other sources with the help of this inside eit them it would be mind blowing for me , the one of the biggest problem solver for me like a dream come true but not sure so not expecting too much 😅😅 or possibly add my custom favourite Websites source inside it so i can play there video too 🥹🥹too much fun for short period of time maybe...😅
+3. There is too much other tags like most if there is 100 video 82 is tag as other, i want the tags to expand like i click trailer the it show movie trailer, games trailer, etc.. etc.. etc. like more expanding tags and more smarter tags 
+4. I wanna try liquid glass so ther are some GitHub which claims to be a good liquid glass but if you find something better, most welcome because currently it's what I find and help me make the ui of the app better liquid glass. Cause what i currently have the glass effect is very bad so i want something like ios liquid glass better and smoother animation and transiton and look and feel, maybe expecting something like the images and a mini clip i added for better understanding not exactly even if you made or even better if you can , just like black and white ui as per the selected app colour light or dark mode
+This is the some GitHub repo i find which claims better and perfect liquid glass, see if you seeit worry and learn from it and help me make better liquid glass 
+ https://youtube.com/shorts/t1FvL6x-RHE
+https://github.com/huozhi/vaso
+https://github.com/topics/liquid-glass-effect
+https://github.com/sudarshanmg/liquid-glass/blob/main/assets/refraction-closeup.gif
+https://github.com/GetStream/awesome-liquid-glass
+https://github.com/GetStream/awesome-liquid-glass/blob/main/SwiftFiles/LiquidGlassJello.swift
+https://github.com/iyinchao/liquid-glass-studio
+https://github.com/sudarshanmg/liquid-glass
+https://github.com/huozhi/vaso/blob/main/site/opengraph-image.png
+https://github.com/dazecoop/liquid-glass
+https://github.com/shayann07/liquidglass
+https://github.com/yanglei1826877278/liquid-glass
+5. I want to have night mode where it dim the lights. 
+6. The video sometimes buffer a lot but when i click pause and then play it play but why I have to pause and then it instantly play there should be some error about that so see what's the problem 
+7. There is new spoof video stream and that is webclient what is that different and it says 
+8. This is some other crashing error i get too , i upload the file here so you better understand 
+9. When i try to scroll down when the video playing in the mini player when i scroll the mini player if up then i comes down on my fingers which is very bad and stopping me from scrolling so please see what's the problem and fix it , i added video for better understanding 
+10. Swipe up three dots menu in the landscape video player like before when I do that the thumbnails are bigger and I can click menu there too but now the thumbnail are small with no menu features here so add that too , and sometimes the wipe up to see more videos in landscape doesn't even work so that fix needed too
+11. When i click on any video in watchlater or playlist with specific tag or youtuber channel name for example i select gameplay tags so when i play the one video and press the next video button only the gameplay next video plays which are next showing in the tags not some more randomly start playing, i hope you understand what i am saying 
+12. The dots show when the new feature comes in morphe so wherever features you add in settings you should dot then too so i can understand what you add okay , or maybe it automatically dot them i don't know 
+13. There are some crashing bugs i get from app so i upload that too so see that error and fix it too
+14. Add features in settings where i can remove or add more features in the three dots drop-down menu like currently i don't want report and play in different devices option in the drop-down three dots menu but there is no way to remove it (or i failed to find it) so please add that features too
+15. Currently i can't see the comments i did on other videos and what the other people reply me for that i have to go go google website and find out my comments then i can see and read the reply of the comments i put on other videos, yeah I did turn off the notification because i get stupud notifications too so find a way to add that feature where in the notification icon i alse see the my comments reply by others too find a way bro 🙏 please there should be a way
+16. Help me add an feature where i can hide mix, download, and other playlist if i want to show or hide it , there is some features already there but not for mix and playlist and neither for your videos
+17. Sometimes when i try to save the video like save in watch later it keep repeating this action is not allowed without telling any reason I am just trying to add in watchlater but it doesn't let me not always but i encounter that problem sometimes 
+18. Remove all or 100 or choose number in playlist or removing all unavailable video or deleted or private videos 
+
+There is too much i said at once so do it one by one don't make any mistake while doing it and try be as accurate as possible and be more creative not make any mistakes and one by one by stuff like one at a time and be focus on everything and help me make my app better 🥹🥲
