@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         SEXTB Diagnostic Box
+// @name         SEXTB Diagnostic Box v2
 // @namespace    https://venom.local/
-// @version      1.0
-// @description  Checks why the SEXTB bypass script is failing
+// @version      2.0
+// @description  Inspects current SEXTB adblock functions on the video page
 // @match        https://sextb.net/*
 // @match        https://www.sextb.net/*
 // @run-at       document-idle
@@ -15,25 +15,22 @@
         var info = [];
         try {
             info.push('v2_loaded=' + Boolean(window.__sxFixV2));
-            info.push('sxAb=' + typeof window.sxAb);
-            info.push('adblockBlocks=' + typeof window.adblockBlocks);
-            info.push('html_cls=' + (document.documentElement.className || 'none'));
-            info.push('wall=' + Boolean(document.querySelector('.adblock-wall')));
-            info.push('modal=' + Boolean(document.querySelector('#pgwModal')));
-            var adScripts = document.querySelectorAll('script[data-spots], script[data-spot], script[data-ad]').length;
-            info.push('adScripts=' + adScripts);
-            if (window.sxAb && typeof window.sxAb.proof === 'function') {
-                info.push('proof=' + String(window.sxAb.proof()).slice(0, 80));
+            info.push('bare_sxAb=' + (typeof sxAb));
+            var keys = Object.keys(window).filter(function (k) {
+                return /sx|adblock/i.test(k);
+            });
+            info.push('keys=' + keys.join(','));
+            if (typeof window.adblockBlocks === 'function') {
+                info.push('adblockBlocks_fn=' + window.adblockBlocks.toString().replace(/\s+/g, ' ').slice(0, 200));
             }
+            var player = document.querySelector('#sextb-player');
+            info.push('player=' + (player ? player.innerHTML.replace(/\s+/g, ' ').slice(0, 180) : 'none'));
         } catch (e) {
             info.push('err=' + e.message);
         }
         var box = document.createElement('div');
-        box.style.cssText = 'position:fixed;z-index:9999999;bottom:10px;left:10px;max-width:90vw;background:#111;color:#0f0;font:12px/1.4 monospace;padding:10px;border:2px solid #0f0;word-break:break-all;';
+        box.style.cssText = 'position:fixed;z-index:9999999;bottom:10px;left:10px;max-width:92vw;max-height:45vh;overflow:auto;background:#111;color:#0f0;font:11px/1.35 monospace;padding:10px;border:2px solid #0f0;word-break:break-all;user-select:text;-webkit-user-select:text;';
         box.textContent = info.join(' | ');
         document.body.appendChild(box);
-    }, 3000);
+    }, 3500);
 })();
-
-
-v2_loaded=false | sxAb=undefined | adblockBlocks=function | html_cls=sx-adblock | wall=false | modal=false | adScripts=4
