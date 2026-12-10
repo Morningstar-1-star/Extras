@@ -1,0 +1,331 @@
+This is the conversation with the other ai i had 
+I tell ai this 
+
+Help me find https://sextb.net extractor maybe GitHub repo or any other way you could think other than repo so the problem is that website has lot's of ads like if i have to play a video i have to watch atleast 100+ ads to watch a single video so i am thinking of a extractor or something where with the help of you i could make another website store everything in the GitHub and make it work in my website better and ad free and with all features it has or you have any better ideas to remove that ads completely cause i even use ublock extension and many scrips and you give me lots of them too (check history) but the results is still same they say this (you see in the screenshot) that adblocker detected disable it to make the video play so whatever i try the video never play until i disable all adblocker including the dns too 😭😭, so find a way what should I do??
+
+And this is what the other ai said 
+Worked for 2m 38s
+
+I found two real solutions, including a recently updated SEXTB bypass. Don't build a replacement website just yet.
+
+### 1\. Try this adblock bypass first
+
+SEXTb adblock gate bypass v2.2
+
+* [Install script directly](https://update.sleazyfork.org/scripts/609544/sextbnet%20-%20adblock%20gate%20bypass%20%28fixed%29.user.js?utm_source=chatgpt.com)
+
+* [Inspect its complete source code](https://sleazyfork.org/ckb/scripts/609544-sextb-net-adblock-gate-bypass-fixed/code?utm_source=chatgpt.com)
+
+* Updated 7 December 2026. It patches both client-side and server-side adblock checks while leaving ad requests blocked. 【turn124209view0】
+
+Android installation: Install [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?utm_source=chatgpt.com) in Quetta, then open the script link and install it. Keep NextDNS and uBlock enabled. Quetta supports Android extensions, although compatibility varies. 【turn423415search4】
+
+Note: This script is very new (16 installs, zero ratings). I inspected its published source, but haven't tested it on your device. 【turn812527view0】
+
+### 2\. Better alternative: an existing extractor
+
+![Official:Media center logos - Official Kodi Wiki](https://images.openai.com/static-rsc-4/K83RxWHmAVhsuUKU7w5RykS_nbatHvFIwAXCXD5433IGXPMs8ySO-O1AN_DGvPt78NKXMMq9OPtbDFuMSDhazqpRG4QoKG8zGUOg6A1JTcVtiJUEcbwGeLG0vgFp96_PkCoOoXUXHEXKpBLk5_wY0PX5SXiQdQzSnI5dLv7bOeveUy54l6aUyQRw3E-BQ0DT?purpose=fullsize)
+
+AdultHideout
+
+Android supported
+
+[GitHub repository](https://github.com/Vashiel/repository.adulthideout?utm_source=chatgpt.com)
+
+Its SEXTB extractor supports search, categories, performers, studios, pagination and player decryption. SEXTB was specifically repaired in its November 29 release; latest release is 1.0.30 (December 3). 【turn119970view0】【turn285303search1】
+
+It uses Kodi to resolve streams instead of browsing through SEXTB's ad-heavy pages. External video-host ads may still exist.
+
+### 3\. About your own GitHub website idea
+
+SEXTB itself says videos are hosted on external platforms, not its own servers. 【turn641486search4】 GitHub Pages also has a 1 GB published-site limit and a 100 GB/month soft bandwidth limit. 【turn423415search0】
+
+We could build a custom catalogue/player interface, but GitHub should host the application and metadata, not a copied video library.
+
+My recommendation: Test option 1 first. If it fails, AdultHideout is the stronger existing Android solution.
+
+
+Then i try this script in tempemonkey 
+
+https://sleazyfork.org/ckb/scripts/609544-sextb-net-adblock-gate-bypass-fixed/code
+
+ 
+Sleazy Fork
+چونەژوورەوە 
+کوردیی ناوەندی (ckb)
+سکریپتەکان کۆڕبەند یارمەتی زیاتر
+Info
+Code
+History
+Feedback (0)
+Stats
+sextb.net - adblock gate bypass (fixed)
+Neutralises sextb.net's adblock gate (client and server side); ads stay blocked.
+
+Reinstall version 2.2؟
+Ask a question, post a review, or report the script.
+Wrap lines
+// ==UserScript==
+// @name         sextb.net - adblock gate bypass (fixed)
+// @namespace    local
+// @author       RedJohny / fixed
+// @version      2.2
+// @description  Neutralises sextb.net's adblock gate (client and server side); ads stay blocked.
+// @match        https://sextb.net/*
+// @match        https://www.sextb.net/*
+// @match        https://sextb.date/*
+// @match        https://www.sextb.date/*
+// @run-at       document-start
+// @grant        none
+// @noframes
+// ==/UserScript==
+ 
+/*
+ * Why the old script stopped working
+ * ----------------------------------
+ * sextb.js v5.443 checks the page's own `__sxNoAds` flag with
+ * Object.getOwnPropertyDescriptor(). Pinning it with a getter (the old trick)
+ * is now itself treated as proof of an ad blocker, and the "ad-free" flag is a
+ * random window.__sxf<8 hex> data property per page, so a filter list cannot
+ * pin it either.
+ *
+ * What this does instead
+ * ----------------------
+ * It leaves the detector's own flags alone and patches the public gate API the
+ * rest of the site uses (sxAb.now/wait/recheck, adblockBlocks, showAdblockNotice,
+ * adblockWall). The page keeps working; the "AdBlock Detected" modal and the
+ * free-movie wall never trigger. uBlock Origin keeps blocking the ad requests.
+ *
+ * proof() matters more than it looks. /ajax/player sends `av: sxAb.proof()` and
+ * the server returns E_ADBLOCK (= the free-movie wall) when that list is empty.
+ * The real proof() only reports an ad script if the browser has a resource-timing
+ * entry for it, and Chrome creates none for a request an ad blocker redirected
+ * to an extension URL -- so a filter-list-only fix can never pass that gate.
+ * Replacing proof() with the <script> srcs from the page sidesteps it entirely.
+ */
+ 
+(function () {
+    'use strict';
+ 
+    try { window.__sxFixV2 = true; } catch (e) {}
+ 
+    var restored = 0;        // guard against player reload loops
+ 
+    function noopFalse() { return false; }
+    function noopWait(cb) { try { cb(false); } catch (e) {} }
+    function noop() {}
+ 
+    function adScriptUrls() {
+        var out = [];
+        var nodes = document.querySelectorAll(
+            'script[data-spots], script[data-spot], script[data-ad]'
+        );
+        for (var i = 0; i < nodes.length; i++) {
+            var src = nodes[i].src;
+            if (src && out.indexOf(src) === -1) out.push(src);
+        }
+        return out;
+    }
+ 
+    // The server-side gate receives JSON from sxAb.proof(): the list of ad
+    // scripts the page would have loaded. Report those URLs without loading
+    // ads, so /ajax/player keeps returning a player instead of E_ADBLOCK.
+    function proof() {
+        var list = adScriptUrls();
+        return JSON.stringify(list.slice(0, 10));
+    }
+ 
+    function patch() {
+        try {
+            if (typeof sxAb === 'undefined' || typeof adblockBlocks !== 'function') return false;
+ 
+            // Re-assert every time: the site may re-assign these later.
+            if (sxAb.now !== noopFalse) sxAb.now = noopFalse;
+            if (sxAb.wait !== noopWait) sxAb.wait = noopWait;
+            if (sxAb.recheck !== noopWait) sxAb.recheck = noopWait;
+            if (sxAb.proof !== proof) sxAb.proof = proof;
+            if (window.adblockBlocks !== noopFalse) window.adblockBlocks = noopFalse;
+            if (window.showAdblockNotice !== noop) window.showAdblockNotice = noop;
+            if (window.adblockWall !== noop) window.adblockWall = noop;
+ 
+            clean();
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+ 
+    function clean() {
+        try {
+            // The detector toggles this class on <html> when it thinks you block.
+            if (document.documentElement.classList.contains('sx-adblock')) {
+                document.documentElement.classList.remove('sx-adblock');
+            }
+ 
+            // A wall that slipped through before the patch: drop it, unlock the
+            // episodes, and only reload the player if it is truly empty.
+            var wall = document.querySelector('.adblock-wall');
+            if (wall) {
+                wall.remove();
+                window.__adblockWall = false;
+                var btns = document.querySelectorAll('.episode-list button.btn-player');
+                for (var i = 0; i < btns.length; i++) btns[i].disabled = false;
+ 
+                var box = document.querySelector('#sextb-player');
+                var empty = box && !box.querySelector('iframe, video') && box.innerHTML.trim().length < 40;
+                if (empty && restored < 1 && typeof player_default === 'function' && typeof filmId !== 'undefined') {
+                    restored++;
+                    player_default(filmId);
+                }
+            }
+ 
+            // Close an "AdBlock Detected" modal opened before the patch.
+            var modal = document.querySelector('#pgwModal');
+            if (modal && /adblock detected/i.test(modal.innerText || '')) {
+                modal.remove();
+                if (document.body) document.body.style.overflow = '';
+            }
+        } catch (e) {}
+    }
+ 
+    // Patch before the site's own DOMContentLoaded / load handlers (jQuery ready
+    // registers the wall handler there).
+    function wrapAdd(target) {
+        try {
+            var orig = target.addEventListener;
+            target.addEventListener = function (type, listener, opts) {
+                if ((type === 'DOMContentLoaded' || type === 'load') && typeof listener === 'function') {
+                    var wrapped = function (e) {
+                        patch();
+                        clean();
+                        return listener.call(this, e);
+                    };
+                    return orig.call(this, type, wrapped, opts);
+                }
+                return orig.call(this, type, listener, opts);
+            };
+        } catch (e) {}
+    }
+    wrapAdd(document);
+    wrapAdd(window);
+ 
+    var scheduled = false;
+    function schedule() {
+        if (scheduled) return;
+        scheduled = true;
+        Promise.resolve().then(function () {
+            scheduled = false;
+            patch();
+            clean();
+        });
+    }
+ 
+    // Catch the moment sextb.js has defined its API.
+    var started = Date.now();
+    var iv = setInterval(function () {
+        if (patch() || Date.now() - started > 20000) clearInterval(iv);
+    }, 25);
+    patch();
+ 
+    document.addEventListener('readystatechange', schedule, true);
+    document.addEventListener('DOMContentLoaded', schedule, true);
+ 
+    // Watch the html class and late DOM insertions (wall/modal).
+    function observe() {
+        if (!document.documentElement) return false;
+        new MutationObserver(schedule).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+        new MutationObserver(schedule).observe(document, { childList: true, subtree: true });
+        return true;
+    }
+    if (!observe()) {
+        var boot = new MutationObserver(function () {
+            if (observe()) boot.disconnect();
+        });
+        boot.observe(document, { childList: true, subtree: true });
+    }
+})();
+
+
+
+But i still got the error so the other ai give this 
+
+I found something important. Your screenshot confirms Tampermonkey is enabled, but that doesn't prove the script actually executes before SEXTB's detection code.
+
+I found a more specific explanation of SEXTB's detection mechanism.
+
+### What SEXTB is detecting
+
+According to the newly published technical analysis, SEXTB checks:
+
+* Hidden advertising elements (bait elements).
+
+* Failed requests to Google advertising scripts.
+
+* Failed requests to its own advertising domains.
+
+* JavaScript errors from blocked advertising scripts.
+
+It caches the detection result for 10 minutes. OpenUserJS +1
+
+### Try this alternative — uBlock's own scriptlet
+
+My recommended next test
+
+* Open uBlock Origin → Dashboard → My filters.
+
+* Add this single rule:
+
+SEXTb-specific bypass
+
+```text
+sextb.net##+js(set-constant, __sxNoAds, true)
+```
+
+Copy rule
+
+* Tap Apply changes.
+
+* Close the SEXTB tab completely and reopen it.
+
+* Keep NextDNS enabled for this test.
+
+This rule uses the same SEXTB-specific bypass found in AdGuard's filter registry. GitHub
+
+### One question before I build anything else
+
+What happens after applying that rule?
+
+Still says Ad blocker detected.
+
+Message disappears, but video doesn't play.
+
+Video plays, but advertisements appear.
+
+Player becomes blank or broken.
+
+Submit result
+
+If this fails, we'll investigate extracting the actual video stream and building a separate Android-friendly player. I don't want you wasting another day installing random adblock scripts.
+// ==UserScript==
+// @name         Venom Execution Test
+// @namespace    https://venom.local/
+// @version      1.0
+// @description  Tests userscript execution on SEXTB
+// @match        https://sextb.net/*
+// @run-at       document-start
+// @grant        none
+// ==/UserScript==
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.insertAdjacentHTML(
+        'beforeend',
+        '<div style="position:fixed;z-index:999999;bottom:20px;left:10px;background:green;color:white;padding:15px">VENOM SCRIPT ACTIVE</div>'
+    );
+});
+
+
+
+But the error is still the same help me find a way 
