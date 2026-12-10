@@ -1,1 +1,43 @@
-v2_loaded=true | bare_sxAb=object | keys=sxP,__sxfe84ec70e,__sxNoAds,__sxFixV2,adblockBlocks,showAdblockNotice,sxAdGate,sxHumanCheck,ADBLOCK_FREE_MOVIES,adblockWall,sxDataTable,sxVipModal | adblockBlocks_fn=function noopFalse() { return false; } | player=<iframe width="100%" height="100%" src="https://f4scdn.com/e/x4kkatji" frameborder="0" scrolling="no" allowtransparency="" allowfullscreen=""></iframe>
+f4scdn.com,f4splay.vip##+js(prevent-fetch, pagead2.googlesyndication.com)
+f4scdn.com,f4splay.vip##+js(remove-attr, data-block-adblock, .player-wrap[data-block-adblock], stay)
+f4scdn.com,f4splay.vip##+js(no-window-open-if)
+
+
+
+// ==UserScript==
+// @name         SEXTB Diagnostic Box v3
+// @namespace    https://venom.local/
+// @version      3.0
+// @description  Inspects sxAdGate, sxHumanCheck, and visible adblock text
+// @match        https://sextb.net/*
+// @match        https://www.sextb.net/*
+// @run-at       document-idle
+// @grant        none
+// ==/UserScript==
+
+(function () {
+    'use strict';
+    setTimeout(function () {
+        var info = [];
+        try {
+            info.push('sxAdGate=' + JSON.stringify(window.sxAdGate));
+            info.push('sxHumanCheck=' + (typeof window.sxHumanCheck === 'function'
+                ? window.sxHumanCheck.toString().replace(/\s+/g, ' ').slice(0, 180)
+                : JSON.stringify(window.sxHumanCheck)));
+            var hits = [];
+            document.querySelectorAll('div,section,p,h1,h2,h3,h4').forEach(function (el) {
+                var t = (el.textContent || '').trim();
+                if (t.length > 5 && t.length < 180 && /ad\s*block|disable.*block/i.test(t) && el.offsetParent !== null) {
+                    hits.push(el.tagName + '#' + el.id + '.' + el.className + ':' + t.slice(0, 60));
+                }
+            });
+            info.push('visible_hits=' + (hits.slice(0, 3).join(' ;; ') || 'none_in_parent'));
+        } catch (e) {
+            info.push('err=' + e.message);
+        }
+        var box = document.createElement('div');
+        box.style.cssText = 'position:fixed;z-index:9999999;bottom:10px;left:10px;max-width:92vw;max-height:45vh;overflow:auto;background:#111;color:#0f0;font:11px/1.35 monospace;padding:10px;border:2px solid #0f0;word-break:break-all;user-select:text;-webkit-user-select:text;';
+        box.textContent = info.join(' | ');
+        document.body.appendChild(box);
+    }, 3500);
+})();
